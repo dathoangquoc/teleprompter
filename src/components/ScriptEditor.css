@@ -1,0 +1,81 @@
+.script-editor {
+  --editor-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.script-editor label {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.script-editor input,
+.script-editor textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.script-editor input {
+  min-height: 3rem;
+  font-weight: 600;
+}
+
+.script-editor textarea {
+  min-height: 13rem;
+  resize: vertical;
+  padding-block: 0.875rem;
+  font-family: var(--editor-mono);
+  line-height: 1.65;
+}
+
+.script-editor input::placeholder,
+.script-editor textarea::placeholder { color: var(--muted); }
+
+.script-editor__tools,
+.script-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.script-editor__tools {
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.script-editor__actions button {
+  min-height: 3rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 650 0.75rem/1.2 var(--editor-mono);
+}
+
+.script-editor__actions button:not(:disabled):hover,
+.script-editor__actions button:not(:disabled):active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.script-editor :is(input, textarea, button):disabled { opacity: 0.55; }
+
+.script-editor__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.script-editor__hint code { font-family: var(--editor-mono); color: var(--accent); }
