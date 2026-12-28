@@ -1,15 +1,18 @@
 .prompter-display {
-  --display-bg: #000;
-  --display-ink: #f6f0e6;
-  --display-cue: #deb88c;
-  --display-guide: #bda184;
-  --display-panel: #12110f;
-  --display-panel-ink: #f6f0e6;
-  --display-panel-muted: #c3b8a9;
-  --display-panel-line: #736a60;
-  --display-accent: #a62f21;
-  --display-on-accent: #fff8ef;
-  --display-focus: #efae98;
+  color-scheme: dark;
+  --display-bg: #000000;
+  --display-ink: #f4f7fa;
+  --display-cue: #f5b942;
+  --display-guide: #f5b942;
+  --display-panel: #13181e;
+  --display-panel-ink: #eef2f6;
+  --display-panel-muted: #93a1b2;
+  --display-panel-line: #313d4b;
+  --display-accent: #d93829;
+  --display-accent-bright: #ff6050;
+  --display-on-accent: #ffffff;
+  --display-ok: #2ecc71;
+  --display-focus: #ff6050;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -19,17 +22,18 @@
   color: var(--display-ink);
 }
 
-.prompter-display[data-theme='amber'] { --display-ink: #ffce7d; }
+.prompter-display[data-theme='amber'] { --display-ink: #ffcf70; }
 .prompter-display[data-theme='light'] {
-  --display-bg: #fff;
-  --display-ink: #111;
-  --display-cue: #765000;
-  --display-guide: #976000;
-  --display-panel: #fbf7ef;
-  --display-panel-ink: #211b16;
-  --display-panel-muted: #65594c;
-  --display-panel-line: #85786a;
-  --display-focus: #a62f21;
+  color-scheme: light;
+  --display-bg: #ffffff;
+  --display-ink: #101418;
+  --display-cue: #8f5800;
+  --display-guide: #b36b00;
+  --display-panel: #f4f6f9;
+  --display-panel-ink: #101418;
+  --display-panel-muted: #526070;
+  --display-panel-line: #b8c2ce;
+  --display-focus: #d93829;
 }
 
 .prompter-viewport {
@@ -62,9 +66,9 @@
   position: relative;
   display: grid;
   gap: 0.7em;
-  font-family: system-ui, sans-serif;
+  font-family: var(--display-font, 'Archivo', system-ui, sans-serif);
   font-size: var(--prompter-font);
-  font-weight: 500;
+  font-weight: 550;
   line-height: var(--prompter-line);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -73,17 +77,20 @@
 .prompter-text > :is(p, h2) { margin: 0; }
 .prompter-text > h2 {
   color: var(--display-cue);
-  font-size: 0.64em;
+  font-size: 0.62em;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .prompter-cue {
-  padding: 0.08em 0.35em;
-  border: 0.065em solid currentColor;
+  padding: 0.08em 0.36em;
+  border: 0.06em solid currentColor;
+  border-radius: 0.14em;
   color: var(--display-cue);
-  font-size: 0.55em;
-  font-weight: 700;
+  font-family: var(--mono-font, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.52em;
+  font-weight: 600;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -91,20 +98,26 @@
 /* Edge ticks locate the eye line without drawing across the words. */
 .prompter-guide {
   position: absolute;
-  inset: var(--prompter-guide-screen) max(4px, env(safe-area-inset-right)) auto max(4px, env(safe-area-inset-left));
+  inset: var(--prompter-guide-screen) max(6px, env(safe-area-inset-right)) auto max(6px, env(safe-area-inset-left));
   color: var(--display-guide);
   pointer-events: none;
 }
 .prompter-guide::before, .prompter-guide::after {
   content: '';
   position: absolute;
-  inset-block-start: -4px;
-  width: 9px;
-  height: 9px;
-  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  inset-block-start: -5px;
+  width: 10px;
+  height: 11px;
+  background: currentColor;
 }
-.prompter-guide::before { left: 0; border-left: 1px solid; }
-.prompter-guide::after { right: 0; border-right: 1px solid; }
+.prompter-guide::before {
+  left: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.prompter-guide::after {
+  right: 0;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
 
 .prompter-hud {
   position: absolute;
@@ -135,39 +148,39 @@
   align-content: center;
   gap: 2px;
   margin-right: auto;
-  padding: 4px 12px;
+  padding: 5px 14px;
+  border: 1px solid var(--display-panel-line);
+  border-radius: 7px;
   background: var(--display-panel);
 }
-.prompter-slate::before, .prompter-slate::after {
-  position: absolute;
-  content: '';
-  width: 7px;
-  height: 7px;
-  border: solid var(--display-panel-line);
-}
-.prompter-slate::before { inset: 0 auto auto 0; border-width: 1px 0 0 1px; }
-.prompter-slate::after { inset: auto 0 0 auto; border-width: 0 1px 1px 0; }
+
 .prompter-slate h1 {
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 650 0.875rem/1.2 system-ui, sans-serif;
+  font: 650 0.875rem/1.2 var(--display-font, 'Archivo', system-ui, sans-serif);
 }
 
 .prompter-kicker {
   display: block;
   color: var(--display-panel-muted);
-  font: 700 0.625rem/1.2 system-ui, sans-serif;
-  letter-spacing: 0.12em;
+  font: 600 0.625rem/1.2 var(--mono-font, 'JetBrains Mono', ui-monospace, monospace);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.prompter-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.prompter-hud-top, .prompter-toolbar { transition: opacity 170ms ease; }
+.prompter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.prompter-hud-top, .prompter-toolbar { transition: opacity 180ms ease; }
 .prompter-hud[data-hidden='true']:not(:has(:focus-visible)) :is(.prompter-hud-top, .prompter-toolbar) { opacity: 0; }
 .prompter-hud[data-hidden='true']:not(:has(:focus-visible)) :is(.prompter-hud-top, .prompter-toolbar) :is(button, a) { pointer-events: none; }
-.prompter-hud[data-hidden='true']:not(:has(:focus-visible)) .prompter-settings-trigger { opacity: 0.76; }
+.prompter-hud[data-hidden='true']:not(:has(:focus-visible)) .prompter-settings-trigger { opacity: 0.78; }
 
 .prompter-display :where(button, .prompter-hud a, .prompter-pair-actions a, .prompter-room-code a, .prompter-missing a),
 .prompter-stepper button {
@@ -177,43 +190,49 @@
   justify-content: center;
   min-width: 48px;
   min-height: 48px;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--display-panel-line, var(--line, #85786a));
-  border-radius: 0;
-  background: var(--display-panel, var(--surface, #fbf7ef));
-  color: var(--display-panel-ink, var(--ink, #211b16));
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--display-panel-line);
+  border-radius: 7px;
+  background: var(--display-panel);
+  color: var(--display-panel-ink);
   text-align: center;
   text-decoration: none;
-  font: 650 0.8125rem/1.2 system-ui, sans-serif;
+  font: 600 0.8125rem/1.2 var(--display-font, 'Archivo', system-ui, sans-serif);
   cursor: pointer;
   pointer-events: auto;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .prompter-display :is(button, a, select):focus-visible,
-.prompter-stepper button:focus-visible { outline: 2px solid var(--display-focus, var(--accent, #a62f21)); outline-offset: 2px; }
-.prompter-display button:disabled, .prompter-stepper button:disabled { opacity: 0.5; cursor: default; }
+.prompter-stepper button:focus-visible { outline: 2px solid var(--display-focus); outline-offset: 2px; }
+.prompter-display button:disabled, .prompter-stepper button:disabled { opacity: 0.45; cursor: default; }
+
 .prompter-display button[aria-pressed='true'] {
-  border-color: currentColor;
-  box-shadow: inset 0 -3px currentColor;
+  border-color: var(--display-cue);
+  color: var(--display-cue);
+  background: color-mix(in srgb, var(--display-cue) 14%, var(--display-panel));
 }
+
 .prompter-display .prompter-primary {
   background: var(--display-accent);
   color: var(--display-on-accent);
   border-color: transparent;
 }
+
 .prompter-display .prompter-settings-trigger { flex: none; padding: 0; }
-.prompter-display .prompter-pair-trigger { gap: 6px; }
+.prompter-display .prompter-pair-trigger { gap: 7px; }
 .prompter-pair-trigger[data-paired='true']::before {
   content: '';
   flex: none;
-  width: 6px;
-  height: 6px;
-  background: currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--display-ok);
 }
 
 @media (hover: hover) {
   .prompter-display :is(button:enabled, .prompter-hud a, .prompter-pair-actions a, .prompter-room-code a, .prompter-missing a):hover {
-    border-color: currentColor;
+    border-color: var(--display-panel-ink);
   }
 }
 
@@ -238,39 +257,41 @@
   color: var(--display-ink);
   pointer-events: none;
 }
+
 .prompter-countdown-slate {
   position: relative;
   display: grid;
   justify-items: center;
   gap: 0.5rem;
-  width: clamp(9rem, 42vmin, 24rem);
-  padding-block: clamp(0.5rem, 4vmin, 2rem);
+  width: clamp(10rem, 42vmin, 24rem);
+  padding-block: clamp(1rem, 4vmin, 2.25rem);
   text-align: center;
 }
+
 .prompter-countdown-slate::before, .prompter-countdown-slate::after {
   content: '';
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border: solid var(--display-guide);
 }
-.prompter-countdown-slate::before { inset: 0 auto auto 0; border-width: 1px 0 0 1px; }
-.prompter-countdown-slate::after { inset: auto 0 0 auto; border-width: 0 1px 1px 0; }
-.prompter-countdown-slate .prompter-kicker { color: inherit; font-size: 0.75rem; }
+.prompter-countdown-slate::before { inset: 0 auto auto 0; border-width: 2px 0 0 2px; }
+.prompter-countdown-slate::after { inset: auto 0 0 auto; border-width: 0 2px 2px 0; }
+.prompter-countdown-slate .prompter-kicker { color: var(--display-cue); font-size: 0.78rem; }
 .prompter-countdown-number {
   display: block;
-  font: 700 clamp(3rem, 23vmin, 12rem)/0.95 system-ui, sans-serif;
+  font: 700 clamp(3.5rem, 23vmin, 12rem)/0.95 var(--mono-font, 'JetBrains Mono', ui-monospace, monospace);
   font-variant-numeric: tabular-nums;
 }
 
 .prompter-dialog {
-  --display-panel: var(--surface, #fbf7ef);
-  --display-panel-ink: var(--ink, #211b16);
-  --display-panel-muted: var(--muted, #65594c);
-  --display-panel-line: var(--line, #85786a);
-  --display-accent: var(--accent, #a62f21);
-  --display-on-accent: var(--on-accent, #fff8ef);
-  --display-focus: var(--display-accent);
+  --display-panel: var(--surface, #13181e);
+  --display-panel-ink: var(--ink, #eef2f6);
+  --display-panel-muted: var(--muted, #93a1b2);
+  --display-panel-line: var(--line-strong, #3b4959);
+  --display-accent: var(--accent, #d93829);
+  --display-on-accent: var(--on-accent, #ffffff);
+  --display-focus: var(--accent-bright, #ff6050);
   --dialog-top: max(12px, env(safe-area-inset-top));
   --dialog-right: max(12px, env(safe-area-inset-right));
   --dialog-bottom: max(12px, env(safe-area-inset-bottom));
@@ -282,14 +303,15 @@
   overscroll-behavior: contain;
   overflow: auto;
   margin: auto;
-  padding: clamp(12px, 4vw, 24px);
+  padding: clamp(14px, 4vw, 24px);
   border: 1px solid var(--display-panel-line);
-  border-top: 4px solid var(--display-accent);
-  border-radius: 0;
+  border-radius: 10px;
   background: var(--display-panel);
   color: var(--display-panel-ink);
+  box-shadow: 0 28px 64px rgb(0 0 0 / 60%);
 }
-.prompter-dialog::backdrop { background: rgb(0 0 0 / 62%); }
+
+.prompter-dialog::backdrop { background: rgb(0 0 0 / 72%); }
 .prompter-dialog header {
   display: flex;
   align-items: center;
@@ -302,65 +324,75 @@
 .prompter-dialog header button { flex: none; }
 .prompter-dialog h2 {
   margin: 4px 0 0;
-  font: 500 clamp(1.375rem, 4vw, 2rem)/1.05 var(--display-font, Georgia, serif);
+  font: 700 clamp(1.3rem, 3.5vw, 1.75rem)/1.1 var(--display-font, 'Archivo', system-ui, sans-serif);
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
+
 .prompter-sheet { margin-block-end: 0; }
 .prompter-sheet-controls { display: grid; gap: 4px; }
 .prompter-sheet .prompter-stepper, .prompter-select {
-  padding-block: 4px;
-  border-bottom: 1px solid var(--display-panel-line);
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line, #26303c);
   font-size: 0.875rem;
 }
-.prompter-sheet .prompter-stepper output { min-width: 4.25rem; }
-.prompter-toggles { display: flex; flex-wrap: wrap; gap: 4px; padding-block: 0.5rem; }
+.prompter-sheet .prompter-stepper output { min-width: 4.5rem; color: var(--cue, #f5b942); }
+.prompter-toggles { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 0.65rem; }
 .prompter-toggles button { flex: 1 1 auto; }
 .prompter-select { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .prompter-select select {
   box-sizing: border-box;
-  width: min(61%, 11rem);
-  min-height: 48px;
-  padding: 0.5rem;
-  color: inherit;
-  background: var(--display-panel);
+  width: min(61%, 11.5rem);
+  min-height: 46px;
+  padding: 0.5rem 0.65rem;
+  color: var(--display-panel-ink);
+  background: var(--well, #06080a);
   border: 1px solid var(--display-panel-line);
-  border-radius: 0;
+  border-radius: 6px;
 }
 
 .prompter-stepper, .prompter-stepper-buttons { display: flex; align-items: center; gap: 6px; }
 .prompter-stepper { justify-content: space-between; min-width: 0; }
 .prompter-stepper-buttons { flex: none; }
-.prompter-stepper button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-size: 1.3rem; }
-.prompter-stepper output { min-width: 4.6rem; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.prompter-stepper button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-size: 1.25rem; }
+.prompter-stepper output { min-width: 4.6rem; text-align: center; font-family: var(--mono-font, 'JetBrains Mono', ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
 
-.prompter-pair p { margin: 0.75rem 0; }
+.prompter-pair p { margin: 0.75rem 0; color: var(--display-panel-muted); }
 .prompter-pair-panel {
   display: grid;
   align-items: center;
   justify-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: 14px;
+  padding: 14px;
   border: 1px solid var(--display-panel-line);
-  background: var(--bg, #f4eee3);
+  border-radius: 8px;
+  background: var(--well, #06080a);
 }
-.prompter-room-code { display: grid; justify-items: center; gap: 4px; min-width: 0; text-align: center; }
+.prompter-room-code { display: grid; justify-items: center; gap: 6px; min-width: 0; text-align: center; }
 .prompter-room-code code {
-  font: 700 clamp(1.5rem, 5vw, 2.25rem)/1.15 ui-monospace, monospace;
-  letter-spacing: 0.12em;
+  font: 700 clamp(1.6rem, 5vw, 2.3rem)/1.15 var(--mono-font, 'JetBrains Mono', ui-monospace, monospace);
+  letter-spacing: 0.14em;
+  color: var(--cue, #f5b942);
 }
 .prompter-room-code a { margin-top: 4px; }
-.prompter-pair canvas:not([hidden]) { display: block; max-width: 100%; height: auto; }
-.prompter-pair-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+.prompter-pair canvas:not([hidden]) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #ffffff;
+}
+.prompter-pair-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.85rem; }
 .prompter-pair-actions > * { flex: 1 1 auto; }
-.prompter-pair-note, .prompter-pair-status { color: var(--display-panel-muted); font-size: 0.875rem; }
-.prompter-pair-status { padding-top: 0.75rem; border-top: 1px solid var(--display-panel-line); }
+.prompter-pair-note, .prompter-pair-status { color: var(--display-panel-muted); font-size: 0.85rem; }
+.prompter-pair-status { padding-top: 0.75rem; border-top: 1px solid var(--line, #26303c); }
 .prompter-pair-status:last-child { margin-bottom: 0; }
 @media (min-width: 480px) {
   .prompter-pair-panel:has(canvas:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 200px); }
 }
 
 .prompter-empty, .prompter-install-tip { position: absolute; margin: 0; text-align: center; }
-.prompter-empty { inset: 45% max(16px, env(safe-area-inset-right)) auto max(16px, env(safe-area-inset-left)); pointer-events: none; }
+.prompter-empty { inset: 45% max(16px, env(safe-area-inset-right)) auto max(16px, env(safe-area-inset-left)); pointer-events: none; color: var(--display-panel-muted); }
 .prompter-install-tip {
   inset: auto max(12px, env(safe-area-inset-right)) calc(max(12px, env(safe-area-inset-bottom)) + 104px) max(12px, env(safe-area-inset-left));
   max-width: 38rem;
@@ -374,9 +406,9 @@
   .prompter-hud-bottom { justify-content: space-between; }
   .prompter-toolbar { flex: 1; }
   .prompter-toolbar button { flex: 1 1 48px; }
-  .prompter-slate { padding-inline: 8px; }
+  .prompter-slate { padding-inline: 10px; }
   .prompter-slate .prompter-kicker { letter-spacing: 0.08em; }
-  .prompter-display :is(.prompter-hud-top a, .prompter-toolbar button, .prompter-hud-top button) { padding-inline: 6px; }
+  .prompter-display :is(.prompter-hud-top a, .prompter-toolbar button, .prompter-hud-top button) { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .prompter-hud-top, .prompter-toolbar { transition: none; }

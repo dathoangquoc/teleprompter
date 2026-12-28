@@ -22,7 +22,6 @@ function JoinRoom({ initial = '' }: { initial?: string }) {
   }
   return <section className="remote-join" aria-labelledby="remote-join-title">
     <div className="remote-join-intro">
-      <p className="remote-kicker">Two-device setup</p>
       <h1 id="remote-join-title">Join a display</h1>
       <p>Open a script on the rig and choose <strong>Pair remote</strong>. Enter the code from that screen, or scan its QR code.</p>
     </div>

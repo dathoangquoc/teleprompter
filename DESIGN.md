@@ -1,9 +1,9 @@
-# Rehearsal desk
+# Broadcast control room
 
-An editorial production desk for creators preparing a take, with printed run-of-show typography and a true-black reading monitor. **Energy 2 / Rhythm 3 / Motion 1.**
+A dark-slate studio console for creators preparing a take, pairing tactile transport controls and signal-tally accents with a true-black reading monitor.
 
-- **Paper and ink:** The library, editor, room join, and remote controls use warm paper with near-black text. A single oxide-red action color gives the next step a clear visual priority. The prompter keeps actual OLED black for beam-splitter readability; amber guide marks and cues retain their separate, functional meaning.
-- **Typography:** A Georgia-style display serif creates the printed-script voice for page and section titles. System sans is used for interface controls and in-rig text. Monospace is reserved for codes and timing, where alignment matters.
-- **Motif:** Four monitor registration corners and an eye-line are functional framing, repeated only in monitor previews and the prompter. The homepage preview is taken from the current script, not a fake product demo.
-- **Hierarchy:** The homepage leads from opening a script to writing one. The remote puts playback by the active script line. The prompter hides controls during a take. Help uses printed reference notes and disclosure rather than card grids.
-- **Responsive and accessible:** Single-column work order on phones, large touch controls, visible keyboard focus, and no decorative motion. Animation belongs to playback and to hiding controls that would otherwise obstruct the script.
+- **Palette:** Deep matte studio obsidian (`#0b0e11`) for the main workspace, anodized slate (`#13181e` / `#1a212a`) for console panels, and recessed `#06080a` wells for script inputs and monitor bays. Broadcast tally vermilion (`#d93829` / `#ff6050`) drives primary playback and launch actions. Cue amber (`#f5b942`) marks `[CUE]` reminders, eye-line ticks, active display toggles, and room codes. Genlock green (`#2ecc71`) marks live pairing and local save confirmation. The prompter keeps true `#000000` OLED black by default (with amber-on-black and black-on-white themes scoped independently).
+- **Typography:** Self-hosted `Archivo` variable grotesque carries display headlines, interface labels, and script reading. Self-hosted `JetBrains Mono` carries timecode, spoken-word telemetry, room codes, cue macros, and stepper readouts with tabular numerals.
+- **Motif:** A framed broadcast program monitor with live tally strip (`PROGRAM` / `STANDBY`), corner safe-area registration ticks, and amber eye-line chevrons. The homepage monitor renders the active script live.
+- **Hierarchy:** The homepage leads directly from the headline and `Open Prompter` launch button into the live preview monitor, followed by the two-column script library and editor console. The remote pairs a tactile transport deck with the live program line and section jump buttons. The prompter HUD fades cleanly during playback.
+- **Responsive and accessible:** Single-column stacking on phones, 48 px touch targets on prompter and remote controls, visible focus rings, dark `color-scheme` theming for native controls and scrollbars, and minimal purposeful motion.
