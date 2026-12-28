@@ -26,12 +26,20 @@ function SettingsSheet({ settings, onPatch, onClose }: Pick<Props, 'settings' | 
     return () => dialog?.close();
   }, []);
 
+  const close = () => {
+    ref.current?.close();
+    onClose();
+  };
+
   return (
     <dialog ref={ref} className="prompter-dialog prompter-sheet" aria-labelledby="prompter-settings-title"
-      onCancel={(event) => { event.preventDefault(); onClose(); }}>
+      onCancel={(event) => { event.preventDefault(); close(); }}>
       <header>
-        <h2 id="prompter-settings-title">Display settings</h2>
-        <button type="button" autoFocus onClick={onClose}>Done</button>
+        <div>
+          <span className="prompter-kicker" aria-hidden="true">On-rig setup</span>
+          <h2 id="prompter-settings-title">Display settings</h2>
+        </div>
+        <button type="button" className="prompter-primary" autoFocus onClick={close}>Done</button>
       </header>
       <div className="prompter-sheet-controls">
         <StepperControl label="Speed" value={settings.speedWpm} step={10} min={40} max={300} displayValue={`${settings.speedWpm} WPM`} onChange={(speedWpm) => onPatch({ speedWpm })} />
@@ -75,8 +83,12 @@ export default function PrompterHud(props: Props) {
       <div className="prompter-hud" data-hidden={hidden && isPlaying}>
         <header className="prompter-hud-top">
           <a href="/" aria-label="Back to script library">← Library</a>
-          <h1 title={title}>{title}</h1>
-          <button type="button" onClick={onPair}>{connectionLabel || 'Pair remote'}</button>
+          <div className="prompter-slate">
+            <span className="prompter-kicker" aria-hidden="true">On-rig display</span>
+            <h1 title={title}>{title}</h1>
+          </div>
+          <button type="button" className="prompter-pair-trigger" aria-haspopup="dialog"
+            data-paired={connectionLabel === 'Remote paired'} onClick={onPair}>{connectionLabel || 'Pair remote'}</button>
         </header>
         <div className="prompter-hud-bottom">
           <div className="prompter-toolbar" role="group" aria-label="Playback controls">

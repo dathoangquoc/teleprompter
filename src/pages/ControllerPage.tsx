@@ -21,9 +21,11 @@ function JoinRoom({ initial = '' }: { initial?: string }) {
     else setError('Enter the five-character code shown on the display.');
   }
   return <section className="remote-join" aria-labelledby="remote-join-title">
-    <p className="remote-kicker">Two-device setup</p>
-    <h1 id="remote-join-title">Join a display</h1>
-    <p>Open a script on the rig and choose <strong>Pair remote</strong>. Enter the code from that screen, or scan its QR code.</p>
+    <div className="remote-join-intro">
+      <p className="remote-kicker">Two-device setup</p>
+      <h1 id="remote-join-title">Join a display</h1>
+      <p>Open a script on the rig and choose <strong>Pair remote</strong>. Enter the code from that screen, or scan its QR code.</p>
+    </div>
     <form onSubmit={join} noValidate>
       <label htmlFor="room-code">Room code</label>
       <input id="room-code" value={code} onChange={event => { setCode(event.target.value.toUpperCase()); setError(''); }}
@@ -86,7 +88,7 @@ function Room({ code }: { code: string }) {
   }
   return <>
     <header className="remote-header">
-      <div><p className="remote-kicker">Room <span>{code}</span></p><h1>Remote control</h1></div>
+      <div><p className="remote-kicker">Room <code>{code}</code></p><h1>Remote control</h1></div>
       <p className="remote-status" role="status" data-live={live}>{connection}</p>
     </header>
     <div className="remote-tabs" role="tablist" aria-label="Controller controls">
@@ -96,29 +98,34 @@ function Room({ code }: { code: string }) {
     </div>
     {controller.error && <p className="remote-error" role="alert">{controller.error}</p>}
     {tabs.map(name => <section key={name} className="remote-panel" role="tabpanel" id={`${id}-panel-${name}`} aria-labelledby={`${id}-${name}`} hidden={tab !== name} tabIndex={0}>
-      {tab === name && (name === 'Remote' ? <>
+      {tab === name && (name === 'Remote' ? <div className="remote-desk">
         <fieldset className="remote-controls" disabled={!live}>
-          <legend className="sr-only">Playback</legend>
-          <button className="remote-primary" onClick={() => command({ type: 'playback:set', isPlaying: !room?.isPlaying, countdown: !room?.isPlaying })}>{room?.isPlaying ? 'Pause' : 'Play'}</button>
+          <legend>Playback</legend>
+          <button className="remote-primary" onClick={() => command({ type: 'playback:set', isPlaying: !room?.isPlaying, countdown: !room?.isPlaying })}>
+            <span className="remote-play-mark" data-playing={!!room?.isPlaying} aria-hidden="true" />
+            {room?.isPlaying ? 'Pause' : 'Play'}
+          </button>
           <button onClick={() => command({ type: 'playback:nudge', deltaLines: -1 })}>Back 1 Line</button>
           <button onClick={() => command({ type: 'playback:restart' })}>Restart</button>
           <StepperControl label="Reading speed" value={settings.speedWpm} min={40} max={300} step={10} displayValue={`${settings.speedWpm} WPM`} onChange={speedWpm => command({ type: 'settings:patch', patch: { speedWpm } })} />
         </fieldset>
         <section className="remote-preview" aria-labelledby={`${id}-now`}>
-          <div className="remote-preview-head"><h2 id={`${id}-now`}>On the display</h2><span>{Math.round((room?.progress ?? 0) * 100)}% read</span></div>
-          <p>{active?.text ?? (room?.title || 'Waiting for a script')}</p>
-          <progress aria-label="Script progress" max={1} value={room?.progress ?? 0} />
-          {room && <small>{Math.ceil(room.remainingSeconds)} s remaining</small>}
+          <div className="remote-preview-head"><h2 id={`${id}-now`}>On the display</h2><span><b>{Math.round((room?.progress ?? 0) * 100)}%</b> read</span></div>
+          <p className="remote-preview-text" data-active={!!active}>{active?.text ?? (room?.title || 'Waiting for a script')}</p>
+          <div className="remote-preview-foot">
+            <progress aria-label="Script progress" max={1} value={room?.progress ?? 0} />
+            {room && <small><b>{Math.ceil(room.remainingSeconds)}</b> s remaining</small>}
+          </div>
         </section>
         <fieldset className="remote-sections" disabled={!live}>
           <legend>Jump to section</legend>
           {parsed.sections.length ? parsed.sections.map(section => <button key={section.id} onClick={() => command({ type: 'playback:jumpSection', blockIndex: section.blockIndex })}>{section.title}<span aria-hidden="true">↗</span></button>) : <p>Use # headings in your script to jump between sections.</p>}
         </fieldset>
-      </> : name === 'Display' ? <fieldset disabled={!ready}>
-        <legend className="sr-only">Display settings</legend>
+      </div> : name === 'Display' ? <fieldset className="remote-settings" disabled={!ready}>
+        <legend>Display settings</legend>
         <DisplaySettings settings={settings} onPatch={patch => command({ type: 'settings:patch', patch })} />
       </fieldset> : <fieldset className="remote-edit" disabled={!room}>
-        <legend className="sr-only">Live script editor</legend>
+        <legend>Live script editor</legend>
         <p>Changes sync to the rig automatically. Use # headings for sections and [PAUSE] for cues.</p>
         <label>Script title<input value={script.title} maxLength={200} onChange={event => controller.edit({ ...script, title: event.target.value })} /></label>
         <label>Script text<textarea value={script.content} rows={12} onChange={event => controller.edit({ ...script, content: event.target.value })} /></label>

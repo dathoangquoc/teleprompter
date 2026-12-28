@@ -1,15 +1,16 @@
 @import 'tailwindcss';
 
 :root {
-  color-scheme: dark;
-  --bg: #0d1010;
-  --surface: #171c1c;
-  --ink: #f1f5f3;
-  --muted: #a3b0ac;
-  --line: #333d3a;
-  --accent: #a2f5cc;
-  --on-accent: #10251c;
-  --danger: #ffb4aa;
+  color-scheme: light;
+  --bg: #f3efe5;
+  --surface: #fcfaf4;
+  --ink: #25211d;
+  --muted: #655c50;
+  --line: #c7beb0;
+  --accent: #a62f21;
+  --on-accent: #fffaf3;
+  --danger: #982a20;
+  --display-font: Georgia, 'Times New Roman', serif;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--ink);

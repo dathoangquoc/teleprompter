@@ -29,6 +29,10 @@ export default function HomePage() {
   const duration = Math.ceil((parsed.totalSpokenWords * 60) / speed);
   const time = `${Math.floor(duration / 60)}:${String(duration % 60).padStart(2, '0')}`;
   const ready = active && content.trim() && !unsaved.has(active.id);
+  const previewBlock = parsed.blocks.find(block => block.kind === 'paragraph') ?? parsed.blocks[0];
+  const previewText = previewBlock?.text ?? '';
+  const previewWords = previewText.slice(0, 160).trim().split(/\s+/);
+  const preview = previewWords.slice(0, 11).join(' ') + (previewWords.length > 11 || previewText.length > 160 ? '…' : '');
 
   useLayoutEffect(() => {
     if (focusNewTitle.current) {
@@ -106,9 +110,10 @@ export default function HomePage() {
         </header>
 
         <div className="studio-home__intro">
-          <p className="studio-home__eyebrow"><span aria-hidden="true" /> STUDIO WORKSPACE</p>
-          <h1>Free online teleprompter</h1>
-          <p>Write your script, then read it at your own pace. Mirror for a glass rig or pair a second device to control the take.</p>
+          <div className="studio-home__lead">
+          <p className="studio-home__eyebrow">Rehearsal desk</p>
+          <h1>Eyes on<br className="studio-home__headline-break" /> the lens.</h1>
+          <p className="studio-home__description">A free online teleprompter for your next take. Write a script, mirror it for glass, or control it from a second device.</p>
           <div className="studio-home__launch">
             {ready ? (
               <Link className="studio-home__button studio-home__button--primary" href={`/prompter/${encodeURIComponent(active.id)}`}>
@@ -123,13 +128,20 @@ export default function HomePage() {
               {ready ? `Opens ${scriptTitle(active)}` : active && unsaved.has(active.id) ? 'Save this script before opening.' : 'Add script text to start.'}
             </span>
           </div>
-          <div className="studio-home__rig" aria-hidden="true">
-            <div className="studio-home__rig-header"><span>RIG VIEW</span><span>01 / DISPLAY</span></div>
-            <div className="studio-home__rig-screen">
-              <span className="studio-home__rig-cue">[LOOK AT CAMERA]</span>
-              <span>Keep your eyes<br />on the lens.</span>
-            </div>
           </div>
+          <figure className="studio-home__rig">
+            <div className="studio-home__rig-screen" aria-hidden="true">
+              <div className="studio-home__registration" />
+              <div className="studio-home__rig-line" />
+              <p>{preview ? preview.split(/(\[[A-Z][A-Z\s0-9-]*\])/).map((part, index) =>
+                part.startsWith('[') && part.endsWith(']') ? <span key={index}>{part}</span> : part
+              ) : 'Your script appears here.'}</p>
+            </div>
+            <figcaption className="studio-home__rig-header">
+              <strong>Reading preview</strong>
+              <span>{preview ? `${parsed.totalSpokenWords} words · ${time}` : 'No script text'}</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="studio-home__desk">
